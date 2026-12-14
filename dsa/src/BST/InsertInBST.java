@@ -1,6 +1,5 @@
 package BST;
 
-
 public class InsertInBST {
 
     static class Node {
@@ -53,6 +52,26 @@ public class InsertInBST {
         inorder(root.right);
     }
 
+    static void printTree(Node root, int space) {
+        if (root == null) {
+            return;
+        }
+
+        space += 5;
+
+        printTree(root.right, space);
+
+        System.out.println();
+
+        for (int i = 5; i < space; i++) {
+            System.out.print(" ");
+        }
+
+        System.out.println(root.data);
+
+        printTree(root.left, space);
+    }
+
     public static void main(String[] args) {
         Node root = null;
 
@@ -64,7 +83,10 @@ public class InsertInBST {
         root = insert(root, 60);
         root = insert(root, 80);
 
+        System.out.println("BST Inorder:");
         inorder(root);
+
+        System.out.println("\n\nBinary Search Tree:");
+        printTree(root, 0);
     }
 }
-
